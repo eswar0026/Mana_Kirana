@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mana Kirana — Digital Credit Ledger</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="logo">మ</div><div><b>Mana Kirana</b><small data-i18n="tagline">Simple shop credit ledger</small></div></div>
+    <div class="top-actions"><span class="live-dot"></span><span data-i18n="saved">Data saved</span><button id="langBtn" class="lang-btn">తెలుగు</button></div>
+  </header>
+  <main class="wrap">
+    <section class="welcome"><div><p class="eyebrow" data-i18n="workspace">SHOP WORKSPACE</p><h1 data-i18n="hello">Good evening 👋</h1><p data-i18n="subtitle">Keep every credit and payment clear, in one place.</p></div><button class="primary" id="quickCredit">＋ <span data-i18n="addCredit">Add credit</span></button></section>
+    <section class="stats">
+      <article class="stat dark"><span data-i18n="outstanding">Total outstanding</span><strong id="outstanding">₹0</strong><small data-i18n="pendingAcross">Pending across all customers</small></article>
+      <article class="stat"><span data-i18n="customers">Customers</span><strong id="customerCount">0</strong><small data-i18n="registered">Registered customers</small></article>
+      <article class="stat"><span data-i18n="creditGiven">Credit given</span><strong id="creditTotal">₹0</strong><small data-i18n="allTime">All-time total</small></article>
+      <article class="stat"><span data-i18n="paymentsReceived">Payments received</span><strong id="paymentTotal">₹0</strong><small data-i18n="allTime">All-time total</small></article>
+    </section>
+    <section class="content-grid">
+      <div class="panel">
+        <div class="panel-head"><div><h2 data-i18n="customersTitle">Customers</h2><p data-i18n="customerHint">Find a customer or add someone new.</p></div><button class="outline" id="addCustomerBtn">＋ <span data-i18n="addCustomer">Add customer</span></button></div>
+        <label class="search"><span>⌕</span><input id="search" placeholder="Search by name or mobile..." data-placeholder="searchPlaceholder"></label>
+        <div id="customerList" class="customer-list"></div>
+      </div>
+      <aside class="panel activity">
+        <div class="panel-head"><div><h2 data-i18n="quickEntry">Quick entry</h2><p data-i18n="quickHint">Record a credit or payment.</p></div><div class="mic-icon">🎙</div></div>
+        <div class="voice-box"><div><b data-i18n="voiceTitle">Try voice entry</b><p data-i18n="voiceHint">Say: “Ramu ki 200 rupayala appu rayi”</p></div><button id="voiceBtn" class="voice-btn" title="Start voice input">🎙</button></div>
+        <div class="field"><label data-i18n="selectCustomer">Customer</label><select id="txCustomer"><option value="">Select customer</option></select></div>
+        <div class="field"><label data-i18n="amount">Amount (₹)</label><input id="amount" type="number" min="1" step="0.01" placeholder="e.g. 200"></div>
+        <div class="presets"><button data-amount="50">₹50</button><button data-amount="100">₹100</button><button data-amount="200">₹200</button><button data-amount="500">₹500</button></div>
+        <div class="field"><label data-i18n="note">Note (optional)</label><input id="note" placeholder="e.g. groceries"></div>
+        <div class="type-switch"><button id="creditTab" class="selected" data-i18n="giveCredit">Give credit</button><button id="paymentTab" data-i18n="receivePayment">Receive payment</button></div>
+        <button class="primary full" id="saveTx" data-i18n="saveTransaction">Save transaction</button>
+        <p class="privacy-note" data-i18n="voicePrivacy">Voice recognition depends on browser support. Review details before saving.</p>
+      </aside>
+    </section>
+    <section class="panel recent">
+      <div class="panel-head"><div><h2 data-i18n="recentActivity">Recent activity</h2><p data-i18n="recentHint">Latest entries across your shop.</p></div><span class="pill">LIVE LEDGER</span></div>
+      <div id="recentList" class="recent-list"><p class="empty">No transactions yet.</p></div>
+    </section>
+    <footer>Mana Kirana · <span data-i18n="footer">A simpler way to keep the shop ledger.</span></footer>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close">×</button><div id="modalContent"></div></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
