@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: mana-kirana
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false   # entered in the Render dashboard, never committed
+      - key: APP_PASSWORD
+        sync: false
+      - key: APP_USERNAME
+        value: shop

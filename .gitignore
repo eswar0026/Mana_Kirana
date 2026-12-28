@@ -1,7 +1,8 @@
-﻿venv/
+venv/
 .venv/
 __pycache__/
 *.pyc
+*.db
+*.sqlite3
+instance/
 .env
-.vscode/
-instance/*.db
