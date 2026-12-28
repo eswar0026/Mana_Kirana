@@ -166,6 +166,19 @@ def add_customer():
         return jsonify(error="This mobile number is already registered"), 409
     return jsonify(id=c.id, name=c.name, mobile=c.mobile or "", balance=0), 201
 
+@app.delete("/api/customers/<int:customer_id>")
+@one_at_a_time
+def delete_customer(customer_id):
+    c = lock_customer(customer_id)
+    if not c:
+        return jsonify(error="Customer not found"), 404
+    if customer_balance(customer_id) != 0:
+        return jsonify(error="Only a customer with zero balance can be deleted"), 400
+    Transaction.query.filter_by(customer_id=customer_id).delete()
+    db.session.delete(c)
+    db.session.commit()
+    return jsonify(status="deleted")
+
 @app.get("/api/customers/<int:customer_id>/transactions")
 def customer_transactions(customer_id):
     if not db.session.get(Customer, customer_id):

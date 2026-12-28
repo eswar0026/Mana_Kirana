@@ -7,7 +7,8 @@ A mobile-friendly prototype for a kirana shopkeeper to record customer credit (a
 - Credit, payment and partial-payment entries with automatic balances
 - Dashboard totals, recent activity and customer history
 - Edit, undo and restore entries
-- Telugu/English labels (some messages remain in English)
+- Delete a customer whose balance is zero (also removes their history)
+- English, Telugu, Hindi, Tamil, Kannada and Malayalam
 - Browser voice entry where supported, with spoken confirmation
 
 ## Project layout
